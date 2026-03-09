@@ -1,0 +1,22 @@
+﻿[
+  {
+    "Titulo": "Stranger Things",
+    "Genero": "Ciencia Ficción",
+    "Vista": true
+  },
+  {
+    "Titulo": "The Bear",
+    "Genero": "Drama",
+    "Vista": false
+  },
+  {
+    "Titulo": "The Last of Us",
+    "Genero": "Acción",
+    "Vista": true
+  },
+  {
+    "Titulo": "Dark",
+    "Genero": "Thriller",
+    "Vista": false
+  }
+]

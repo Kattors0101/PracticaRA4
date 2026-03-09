@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PracticaRA4.MainPage"
+             Style="{StaticResource EstiloPaginaPrincipal}"
+             Title="Series RA4">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *" Padding="20">
+
+        <HorizontalStackLayout Grid.Row="0" HorizontalOptions="End" Spacing="10" Margin="0,0,0,10">
+            <Label Text="MODO OSCURO" VerticalOptions="Center" Style="{StaticResource EstiloTextoPrincipal}" FontSize="12" />
+            <Switch Toggled="OnThemeChanged" />
+        </HorizontalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="10" Margin="0,0,0,20">
+            <Label Text="NUEVA SERIE" Style="{StaticResource EstiloTextoPrincipal}" FontAttributes="Bold" />
+            <Entry Placeholder="Nombre de la serie" 
+                   Text="{Binding NuevoTitulo}" 
+                   PlaceholderColor="Gray" />
+            <Entry Placeholder="Género" 
+                   Text="{Binding NuevoGenero}" 
+                   PlaceholderColor="Gray" />
+            <Button Text="AÑADIR SERIE" 
+                    Command="{Binding AgregarSerieCommand}" 
+                    BackgroundColor="{StaticResource Primary}" 
+                    TextColor="White" />
+        </VerticalStackLayout>
+
+        <Button Grid.Row="2" 
+                Text="CARGAR DATOS JSON" 
+                Command="{Binding CargarSeriesCommand}" 
+                Margin="0,0,0,10" 
+                BackgroundColor="#2B3C51" />
+
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Series}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Style="{StaticResource EstiloCardSerie}">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Titulo}" Style="{StaticResource EstiloTextoPrincipal}" FontAttributes="Bold" FontSize="18" />
+                            <Label Text="{Binding Genero}" TextColor="Gray" />
+
+                            <HorizontalStackLayout Spacing="5" Margin="0,5,0,0">
+                                <Label Text="¿Vista?" Style="{StaticResource EstiloTextoPrincipal}" FontSize="10" VerticalOptions="Center"/>
+                                <Switch IsToggled="{Binding Vista}" Scale="0.8" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

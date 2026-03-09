@@ -1,0 +1,43 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PracticaRA4"
+             x:Class="PracticaRA4.App">
+    <Application.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                    <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+
+                <Style x:Key="EstiloPaginaPrincipal" TargetType="ContentPage">
+                    <Setter Property="BackgroundColor" 
+                        Value="{AppThemeBinding Light={StaticResource FondoPaginaLight}, Dark={StaticResource FondoPaginaDark}}" />
+                </Style>
+
+                <Style x:Key="EstiloCardSerie" TargetType="Frame">
+                    <Setter Property="HasShadow" Value="True" />
+                    <Setter Property="CornerRadius" Value="12" />
+                    <Setter Property="Margin" Value="0,5" />
+                    <Setter Property="Padding" Value="15" />
+                    <Setter Property="BorderColor" Value="Transparent" />
+
+                    <Setter Property="BackgroundColor" 
+                        Value="{AppThemeBinding Light={StaticResource FondoCardLight}, Dark={StaticResource FondoCardDark}}" />
+
+                    <Style.Triggers>
+                        <DataTrigger TargetType="Frame" Binding="{Binding Vista}" Value="True">
+                            <Setter Property="BackgroundColor" Value="#D4EDDA" />
+                            <Setter Property="BorderColor" Value="#28A745" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+
+                <Style x:Key="EstiloTextoPrincipal" TargetType="Label">
+                    <Setter Property="TextColor" 
+                        Value="{AppThemeBinding Light={StaticResource TextoPrincipalLight}, Dark={StaticResource TextoPrincipalDark}}" />
+                </Style>
+
+            </ResourceDictionary>
+        </Application.Resources>
+    </Application>
